@@ -22,9 +22,9 @@
 | Prevalence 0.407547 and AUC 0.807137 | Reproduced by deterministic quadrature | Data-generating process, integration, boundary conditions, and interpretation. |
 | Marginal TOST 84.1% and 81.0%; joint 68.35% | Reproduced by Monte Carlo under assumptions | Logistic fitting, intervals, dependence between criteria, and simulation error. |
 | Three M3 equilibria | Numerically found on a grid | Additional roots, stability, and search limitations. |
-| Sensitivity: 23/28 admissible; 15 changes; no unstable case | Local one-at-a-time analysis | Constraints, parameter coverage, and need for global analysis. |
+| Sensitivity: 23/28 admissible; 15 changes; no case makes the chronic equilibrium unstable | Local one-at-a-time analysis | Constraints, parameter coverage, and need for global analysis. |
 | Previous draft power values | Approximations reproduced under explicit formulas | MMRM, multiplicity, dropout, degrees of freedom, and clinical assumptions. |
-| Lean lemmas | Compile; eleven audits without axioms | Custom interface without ℝ/ℚ instances, parametric scope, and H3 only. |
+| Lean lemmas | Compile; sixteen audits without axioms | Custom interface without ℝ/ℚ instances, parametric scope, and H3 only. |
 | DNIVB mechanisms and biomarkers | Undemonstrated hypothesis | Direct and indirect evidence, construct validity, and overinterpretation risks. |
 | Safety and efficacy | Not evaluated | They must not be inferred from simulations, power, or formalization. |
 

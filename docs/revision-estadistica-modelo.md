@@ -5,7 +5,7 @@
 
 ## 1. Comprobaciones reproducibles
 
-- `bash code/verify.sh` ejecuta diecisiete pruebas de regresión, compara las salidas de reproducción, cuadratura, estadística y sensibilidad con sus archivos esperados, compila Lean con advertencias tratadas como errores y compara once auditorías de axiomas. Todas pasaron en la rama local.
+- `bash code/verify.sh` ejecuta diecisiete pruebas de regresión, compara las salidas de reproducción, cuadratura, estadística y sensibilidad con sus archivos esperados, compila Lean con advertencias tratadas como errores y compara dieciséis auditorías de axiomas. Todas pasaron en la rama local.
 - El ajuste logístico endurecido conserva la salida original en la simulación con semilla 20261218. Ahora rechaza predictores constantes, separación completa, matrices singulares y falta de convergencia.
 - El polinomio característico de `diag(1,2,3,4)` produce `[1, −10, 35, −50, 24]`, y el algoritmo recupera las raíces 1, 2, 3 y 4. El Jacobiano M3 coincide con diferencias finitas centrales en el punto de prueba.
 - Los intervalos de Wilson del 95 % son `[0,865399; 0,988961]` para 48/50 y tienen límite inferior `0,837829` para 47/50. Los valores del manuscrito son correctos, pero debe decirse «intervalo de Wilson», no «intervalo exacto de Wilson».

@@ -17,6 +17,13 @@ diff -u code/expected-statistical-checks.txt "$TMP/statistical-checks.txt"
 python3 code/m3_sensitivity.py > "$TMP/sensitivity-output.txt"
 diff -u code/expected-sensitivity-output.txt "$TMP/sensitivity-output.txt"
 
+# Guard: a custom axiom/constant/admit declaration compiles without warnings
+# and would invalidate the axiom audit silently, so reject it outright.
+if grep -nE '^[[:space:]]*(axiom|constant|admit)\b' lean/DnivbLemmas.lean lean/AuditDnivbLemmas.lean; then
+  printf 'ERROR: custom axiom/constant/admit declaration detected in Lean sources.\n' >&2
+  exit 1
+fi
+
 lean -DwarningAsError=true lean/DnivbLemmas.lean
 cat lean/DnivbLemmas.lean lean/AuditDnivbLemmas.lean > "$TMP/DnivbAudit.lean"
 lean -DwarningAsError=true "$TMP/DnivbAudit.lean" > "$TMP/lean-axioms.txt"

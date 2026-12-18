@@ -22,9 +22,9 @@
 | Prevalencia 0,407547 y AUC 0,807137 | Reproducido por cuadratura determinista | DGP, integración, condiciones de contorno y interpretación. |
 | TOST marginal 84,1 % y 81,0 %; conjunto 68,35 % | Reproducido por Monte Carlo bajo supuestos | Ajuste logístico, intervalos, dependencia entre criterios y error de simulación. |
 | Tres equilibrios M3 | Encontrados numéricamente en una malla | Posibles raíces adicionales, estabilidad y límites de la búsqueda. |
-| Sensibilidad 23/28 admisibles; 15 cambios; ningún caso inestable | Análisis local uno-a-uno | Restricciones, cobertura paramétrica y necesidad de análisis global. |
+| Sensibilidad 23/28 admisibles; 15 cambios; ningún caso vuelve inestable el equilibrio crónico | Análisis local uno-a-uno | Restricciones, cobertura paramétrica y necesidad de análisis global. |
 | Potencias del borrador anterior | Aproximaciones reproducidas bajo fórmulas explícitas | MMRM, multiplicidad, abandonos, grados de libertad y supuestos clínicos. |
-| Lemas Lean | Compilan; once auditorías sin axiomas | Interfaz propia sin instancias ℝ/ℚ, alcance paramétrico y formalización limitada a H3. |
+| Lemas Lean | Compilan; dieciséis auditorías sin axiomas | Interfaz propia sin instancias ℝ/ℚ, alcance paramétrico y formalización limitada a H3. |
 | Mecanismos DNIVB y biomarcadores | Hipótesis no demostrada | Evidencia directa e indirecta, validez de constructo y riesgos de sobreinterpretación. |
 | Seguridad y eficacia | No evaluadas | No debe inferirse de simulaciones, potencia o formalización. |
 

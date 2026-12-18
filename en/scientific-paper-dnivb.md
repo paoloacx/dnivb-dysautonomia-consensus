@@ -117,7 +117,7 @@ python3 code/m3_sensitivity.py
 bash code/verify.sh
 ```
 
-Verification runs **17 tests**, compares four numerical outputs with their expected files, compiles Lean with warnings as errors, and compares eleven axiom audits. See also the Spanish methodological reviews [`docs/revision-estadistica-modelo.md`](../docs/revision-estadistica-modelo.md) and [`docs/revision-bibliografica-inicial.md`](../docs/revision-bibliografica-inicial.md).
+Verification runs **17 tests**, compares four numerical outputs with their expected files, compiles Lean with warnings as errors, and compares sixteen axiom audits. See also the Spanish methodological reviews [`docs/revision-estadistica-modelo.md`](../docs/revision-estadistica-modelo.md) and [`docs/revision-bibliografica-inicial.md`](../docs/revision-bibliografica-inicial.md).
 
 ## 6. Limitations
 
@@ -148,7 +148,7 @@ Verification runs **17 tests**, compares four numerical outputs with their expec
 14. Chung TH, Raj SR. *Postural Orthostatic Tachycardia Syndrome (POTS): A Review*. JAMA. 2026;336(13):1149–1164. [PMID 42635998](https://pubmed.ncbi.nlm.nih.gov/42635998/). Identified record; full text pending.
 15. Shinno K, et al. *Clinical characteristics and healthcare utilization of orthostatic dysregulation in Japan*. BioPsychoSoc Med. 2026;20:16. [DOI](https://doi.org/10.1186/s13030-026-00363-1) / [PMID 42351284](https://pubmed.ncbi.nlm.nih.gov/42351284/). Identified abstract; full text pending.
 16. Löhn M, Wirth KJ. *Potential pathophysiological role of TRPM3 in ME/CFS and the therapeutic effect of low-dose naltrexone*. J Transl Med. 2024;22:630. [PMID 38965646](https://pubmed.ncbi.nlm.nih.gov/38965646/). Hypothesis article, not an RCT.
-17. Lunceford JK, Davidian M, Tsiatis AA. *Estimation of dynamic treatment regimens*. Biometrics. 2002;58:48–57. [DOI](https://doi.org/10.1111/j.0006-341X.2002.00048.x). Methodological reference pending full audit.
+17. Lunceford JK, Davidian M, Tsiatis AA. *Estimation of Survival Distributions of Treatment Policies in Two-Stage Randomization Designs in Clinical Trials*. Biometrics. 2002;58:48–57. [DOI](https://doi.org/10.1111/j.0006-341X.2002.00048.x). Methodological reference pending full audit.
 18. FDA/DailyMed. Subcutaneous immunoglobulin labels, for example [CUVITRU](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9aad7ec9-6097-4805-8f1b-898bec35f218). Review must be specific to the product and country.
 
 ## 8. Conclusion

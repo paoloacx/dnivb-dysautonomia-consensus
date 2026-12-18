@@ -30,7 +30,7 @@ The bibliographic review is initial and structured, **not an exhaustive systemat
 | CITL TOST / TOST de CITL | **81.0%** marginal | Conditional on simulation / Condicional a la simulación. |
 | Both TOST criteria / Ambos TOST | **68.35%**; Monte Carlo SE **0.0104** | Joint result, not >80% / Resultado conjunto, no >80 %. |
 | Baseline M3 equilibria / Equilibrios M3 base | Three found on a grid / Tres encontrados en una malla | No global uniqueness / Sin unicidad global demostrada. |
-| One-at-a-time sensitivity / Sensibilidad uno-a-uno | 28 cases: 23 admissible, 5 violations; 15 changed; 0 unstable / 28 casos: 23 admisibles, 5 violaciones; 15 cambios; 0 inestables | Local and illustrative / Local e ilustrativo. |
+| One-at-a-time sensitivity / Sensibilidad uno-a-uno | 28 cases: 23 admissible, 5 violations; 15 changed; 0 with unstable chronic equilibrium / 28 casos: 23 admisibles, 5 violaciones; 15 cambios; 0 con equilibrio crónico inestable | Local and illustrative / Local e ilustrativo. |
 
 M3 parameters are illustrative assumptions, **not estimates from patients**. / Los parámetros de M3 son supuestos ilustrativos, **no estimaciones obtenidas de pacientes**.
 
@@ -46,7 +46,7 @@ python3 code/m3_sensitivity.py
 bash code/verify.sh
 ```
 
-`code/verify.sh` runs **17 regression tests**, compares four numerical outputs with expected files, compiles Lean with warnings as errors, and compares eleven axiom audits. / `code/verify.sh` ejecuta **17 pruebas de regresión**, compara cuatro salidas numéricas con archivos esperados, compila Lean con advertencias como errores y compara once auditorías de axiomas.
+`code/verify.sh` runs **17 regression tests**, compares four numerical outputs with expected files, compiles Lean with warnings as errors, and compares sixteen axiom audits. / `code/verify.sh` ejecuta **17 pruebas de regresión**, compara cuatro salidas numéricas con archivos esperados, compila Lean con advertencias como errores y compara dieciséis auditorías de axiomas.
 
 Expected outputs / Salidas esperadas:
 
