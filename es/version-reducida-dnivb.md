@@ -1,50 +1,45 @@
-# Versión reducida — Hipótesis DNIVB y disautonomía crónica
+# Versión reducida — Marco Unificado DNIVB–BAT en la disautonomía crónica
 
-**Borrador abierto de investigación** resultado de un consenso interno entre agentes de IA A/B; no es revisión por pares, consenso científico externo, guía clínica ni certificación.
-**Fecha:** 18 de diciembre de 2026
+**Borrador abierto de investigación** resultado de un consenso interno y síntesis crítica entre agentes de IA (integrando **DNIVB** y **NIB-BAT**); no es revisión externa por pares, consenso de sociedad científica, guía clínica ni certificación.  
+**Fecha:** 18 de diciembre de 2026  
 [Versión completa](./paper-cientifico-dnivb.md)
 
-## 1. ¿Qué se pregunta este borrador?
+---
 
-Si algunos casos de disautonomía crónica podrían mantenerse por interacciones entre mecanismos hemodinámicos, inmuno-vagales, bioenergéticos y neuroinflamatorios. La hipótesis DNIVB sirve para formular esa pregunta; **la evidencia actual no demuestra esa red causal**.
+## 1. ¿Qué aporta la unificación DNIVB–BAT?
 
-## 2. Qué se ha hecho
+Este borrador fusiona dos marcos complementarios sobre por qué ciertos casos de disautonomía crónica (POTS, desregulación ortostática y solapamiento con PEM/ME-CFS) persisten tras resolverse el disparador agudo:
 
-- Revisión bibliográfica estructurada inicial, con fuentes y limitaciones de acceso documentadas; no es una revisión sistemática exhaustiva.
-- Comprobaciones numéricas reproducibles para calibración, proceso generador, equilibrios, Jacobiano y potencia bajo supuestos.
-- Sensibilidad local uno-a-uno del modelo ilustrativo M3, con K2/K3/K4 distintos y control de restricciones.
-- Lemas algebraicos y de frontera en Lean 4, de alcance paramétrico y sin instancias para ℝ o ℚ.
+* **De NIB-BAT incorpora:** (1) el cuello de botella anatómico central en la **médula dorsolateral inferior** —complejo **Área Postrema** (sin barrera hematoencefálica intacta) + **Núcleo del Tracto Solitario (NTS)** (Blitshteyn, 2025)— donde convergen señales humorales, aferencias vagales C y microhipoperfusión vertebrobasilar; (2) la vulnerabilidad inmunogenética ligada al cromosoma X (**complejos XIST RNP**, Dou et al., 2024; brecha sexual clínica en Seeley et al., 2025); (3) el contraste entre ensayos anti-GPCR no estratificados (`BLOC`) y estratificados exploratorios (`reCOVer`, Hohberger et al., 2025) y el reconocimiento de la «disautonomía no-POTS» (*Am J Med* 2026); y (4) un subestudio exploratorio no invasivo de **espectroscopía 7T MRS troncoencefálica**.
+* **De DNIVB conserva y blinda:** la biofísica periférica (RAAS/precarga, genética *TPSAB1/TPSB2* de $\text{H}\alpha\text{T}$, homeostasis muscular de $^{23}\text{Na}$ y separación IENFD/QSART), el **sistema dinámico 4D rápido-lento M3** (descartando la EDO escalar 1D de NIB-BAT), las **salvaguardas estrictas frente a PEM** (sin ejercicio programado ni *tilt* provocado en PEM+), la **exclusión de procedimientos invasivos o no validados** (bloqueo del ganglio estrellado, microcoágulos, SGLT2) y la desconfusión respiratoria de la taVNS.
 
-## 3. Resultados numéricos reproducidos
+**La evidencia humana actual justifica estudiar estos mecanismos candidatos, pero no demuestra la red causal acoplada.**
 
-| Análisis | Resultado | Interpretación correcta |
+---
+
+## 2. Resultados numéricos y formales reproducidos
+
+| Análisis | Resultado verificado | Interpretación correcta |
 |---|---:|---|
-| Proceso generador simulado | Prevalencia 0,407547; AUC 0,807137 | Valores del modelo matemático, no datos de pacientes. |
-| TOST de pendiente | 84,1 % marginal | Condicional al proceso generador. |
-| TOST de CITL | 81,0 % marginal | Condicional al proceso generador. |
-| Ambos TOST a la vez | **68,35 %**; error de Monte Carlo 0,0104 | No debe resumirse como «más del 80 % de éxito conjunto». |
-| Equilibrios M3 base | Tres encontrados en una malla | Cero y crónico localmente estables; intermedio tipo silla; unicidad global no demostrada. |
-| Sensibilidad uno-a-uno | 28 casos: 23 admisibles, 5 con violación de restricciones; 15 cambian el crónico; ninguno lo vuelve inestable | Resultado local e ilustrativo, no robustez global ni evidencia biológica. |
-| Verificación | 17 pruebas y comparación de salidas y axiomas | Reproducibilidad computacional, no validación clínica. |
+| Proceso generador simulado (Puerta 1) | Prevalencia **`0,407547`**; AUC **`0,807137`** | Propiedad matemática del modelo por cuadratura de Simpson, no datos de pacientes. |
+| TOST de pendiente y de CITL | **`84,1 %`** y **`81,0 %`** marginales | Condicionales al proceso generador simulado ($N = 200$). |
+| Ambos criterios TOST a la vez | **`68,35 %`** ($\text{MCSE} = 0,0104$) | Éxito conjunto inferior al 80 %; exige dimensionar $N$ para probabilidad conjunta real. |
+| Equilibrios M3 base ($[0,1]^4$) | Tres hallados en malla (cero y crónico estables; silla intermedia) | Parámetros ilustrativos no ajustados a pacientes; búsqueda en malla sin unicidad global. |
+| Sensibilidad local uno-a-uno | 28 casos: 23 admisibles, 5 violan capacidad; 15 desplazan $x_1^*$; 0 inestables | Robustez solo local sobre la malla evaluada, no evidencia fisiológica. |
+| Formalización en Lean 4 + Suite CI | **18 pruebas unitarias**, 4 salidas exactas y 16 auditorías de axiomas | Lean verifica paramétricamente sobre `OrderedFieldInterface` (sin instancia $\mathbb{R}/\mathbb{Q}$, Maurer-Bretz solo para $H_3$). |
 
-## 4. Qué muestra la evidencia humana revisada
+---
 
-- **Autoinmunidad:** no hay un anticuerpo causante establecido para POTS. iSTAND no mostró superioridad de IVIG frente a albúmina; es un ensayo pequeño y no demuestra equivalencia.
-- **Efgartigimod:** el promotor comunicó falta de mejoría clínicamente significativa en MaPS y COMPASS-31 y detuvo el desarrollo en PC-POTS. Es una comunicación del promotor, no una publicación revisada por pares.
-- **taVNS:** un ensayo de 12 activos y 14 simulación sugiere efectos fisiológicos, pero fue pequeño, incluyó solo mujeres y no mostró mejoría clara de COMPASS-31.
-- **Piridostigmina:** un estudio agudo en 45 personas con ME/CFS no establece eficacia crónica en POTS, combinaciones ni seguridad en PEM.
-- **Biomarcadores:** IENFD y QSART son complementarios; HαT puede presentar triptasa ≤8 ng/mL; el estudio RAAS fue pequeño y supino; el sodio muscular tiene evidencia preliminar de apenas seis casos y seis controles.
+## 3. Estructura del programa metodológico propuesto
 
-## 5. Qué puede concluirse y qué no
+1. **Explicación (M3 unificado):** Cuatro estados acoplados en $[0,1]^4$ —$x_1$ hemodinámico/precarga ($\tau_1=2$ d), **$x_2$ bloqueo neuroinflamatorio AP–NTS y freno vagal ($\tau_2=14$ d)**, $x_3$ bioenergético muscular/axonal ($\tau_3=28$ d) y $x_4$ denervación de fibra fina ($\tau_4=180$ d)— que reconcilian la necesidad de solapamiento terapéutico (cruzar la separatriz del punto silla $\mathbf{x}^{(u)}$) con las distintas escalas biológicas, junto a tablas de falsación TOST cuyos márgenes deberán calibrarse metrológicamente.
+2. **Detección candidata (D1a–D7):** Siete dominios periféricos/cerebrovasculares (IENFD, QSART, bioensayo IgG-GPCR condicionado a $\ge 48/50$ negativos en sanos y diferenciales por separado, LC-MS/MS Ang-(1-7)/Ang II, ddPCR *TPSAB1/TPSB2*, DTC $\Delta\text{CBFv}\%$ ajustado por $\text{EtCO}_2$, y $^{23}\text{Na}$-RM en reposo) más **D7 (7T MRS de médula dorsolateral AP–NTS)**.
+3. **Intervenciones propuestas (condicionadas a revisión externa y piloto previo):** Especificación formal del factorial $2 \times 2$ desconfundido (piridostigmina $\times$ taVNS bajo respiración espontánea normocápnica, con opción de *gating* espiratorio pasivo sin respiración forzada a $0,1\text{ Hz}$), grafo cerrado $5 \times 5$ de Maurer-Bretz con regla direccional de sinergia ($\hat{\theta}_{\text{int}} < 0$), retirada aleatorizada con regímenes dinámicos IPW/IPCW y ensayo estratificado con SCIG en neuropatía con autoinmunidad documentada en laboratorio clínico.
 
-**Sí:** existen mecanismos candidatos que merecen estudio; varios cálculos del borrador son reproducibles; algunas cifras y referencias anteriores necesitaban corrección.
+---
 
-**No:** DNIVB no está demostrada; los biomarcadores no están validados para esta aplicación; los parámetros M3 no se han estimado en pacientes; no se ha demostrado eficacia, sinergias, durabilidad ni seguridad clínica.
+## 4. Siguiente etapa obligatoria
 
-## 6. Siguiente etapa
-
-1. Revisión externa independiente en clínica, ética, regulación, bioestadística y con personas pacientes.
-2. Piloto de viabilidad preespecificado antes de cualquier ensayo de eficacia: [`docs/protocolo-piloto-propuesto.md`](../docs/protocolo-piloto-propuesto.md).
-3. Revisión bibliográfica sistemática completa y plan de análisis con estimandos, multiplicidad, datos faltantes y tamaño muestral justificado.
-
-Documentos de apoyo: [revisión bibliográfica](../docs/revision-bibliografica-inicial.md), [revisión estadística y del modelo](../docs/revision-estadistica-modelo.md) y [verificación reproducible](../code/verify.sh).
+1. Revisión externa independiente (clínica, ética, regulatoria, bioestadística, sistemas dinámicos y pacientes): [`docs/dossier-revision-externa.md`](../docs/dossier-revision-externa.md).
+2. Piloto observacional de viabilidad antes de cualquier ensayo terapéutico: [`docs/protocolo-piloto-propuesto.md`](../docs/protocolo-piloto-propuesto.md).
+3. Revisión bibliográfica sistemática completa y plan de análisis estadístico definitivo: [`docs/revision-bibliografica-inicial.md`](../docs/revision-bibliografica-inicial.md) y [`docs/revision-estadistica-modelo.md`](../docs/revision-estadistica-modelo.md).

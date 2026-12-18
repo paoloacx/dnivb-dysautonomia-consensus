@@ -5,7 +5,7 @@
 
 ## 1. Comprobaciones reproducibles
 
-- `bash code/verify.sh` ejecuta diecisiete pruebas de regresión, compara las salidas de reproducción, cuadratura, estadística y sensibilidad con sus archivos esperados, compila Lean con advertencias tratadas como errores y compara dieciséis auditorías de axiomas. Todas pasaron en la rama local.
+- `bash code/verify.sh` ejecuta dieciocho pruebas de regresión (incluida la protección frente a doble conteo de raíces alineadas con nodos de la malla), compara las salidas de reproducción, cuadratura, estadística y sensibilidad con sus archivos esperados, compila Lean con advertencias tratadas como errores y compara dieciséis auditorías de axiomas. Todas pasaron.
 - El ajuste logístico endurecido conserva la salida original en la simulación con semilla 20261218. Ahora rechaza predictores constantes, separación completa, matrices singulares y falta de convergencia.
 - El polinomio característico de `diag(1,2,3,4)` produce `[1, −10, 35, −50, 24]`, y el algoritmo recupera las raíces 1, 2, 3 y 4. El Jacobiano M3 coincide con diferencias finitas centrales en el punto de prueba.
 - Los intervalos de Wilson del 95 % son `[0,865399; 0,988961]` para 48/50 y tienen límite inferior `0,837829` para 47/50. Los valores del manuscrito son correctos, pero debe decirse «intervalo de Wilson», no «intervalo exacto de Wilson».
@@ -59,6 +59,6 @@ La fórmula es reproducible, pero el manuscrito no deriva los 63 grados de liber
 
 1. **Implementado:** `code/dgp_metrics.py` reproduce prevalencia 0,407547 y AUC 0,807137; `code/gate1_calibration_mc.py` añade éxito conjunto 0,6835 y error de Monte Carlo 0,0104; `code/statistical_checks.py` reproduce Wilson y las potencias documentadas. Las salidas se comparan en CI.
 2. **Implementado localmente:** `code/m3_sensitivity.py` permite K2/K3/K4 distintos y comprueba restricciones. En 28 perturbaciones uno-a-uno, 23 son admisibles y 5 las violan; 15 cambian el equilibrio crónico y ninguna lo vuelve inestable. Falta una sensibilidad global y la interpretación clínica, que no debe inferirse de este resultado local.
-3. **En curso:** separar en los manuscritos «resultado reproducido», «aproximación bajo supuestos» y «análisis propuesto no ejecutado».
+3. **Consolidado en la unificación DNIVB–BAT:** separar en los manuscritos «resultado reproducido», «aproximación bajo supuestos» y «análisis propuesto no ejecutado», restaurando las fórmulas explícitas del grafo $5 \times 5$ de Maurer-Bretz, la regla direccional de sinergia y los pesos dinámicos IPW/IPCW de Fase 2B para mantener correspondencia 1-a-1 con `code/statistical_checks.py` y `lean/DnivbLemmas.lean`.
 4. **Pendiente:** redactar un plan de análisis que preespecifique estimandos, modelo de medición, multiplicidad, datos faltantes, eventos intercurrentes, criterio de tamaño muestral y probabilidad conjunta de éxito.
 5. **Pendiente y no sustituible por este informe:** someter el plan y los cálculos a revisión bioestadística y clínica externa antes de cualquier estudio con participantes.

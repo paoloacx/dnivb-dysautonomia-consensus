@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "DNIVB Dysautonomia Research Draft: Explanation, Detection, and Falsifiable Clinical Program"
-message: "If you reference this open research draft (internal A/B agent drafting consensus; not peer-reviewed), please cite it using the metadata below."
+title: "Unified DNIVB-BAT Dysautonomia Research Draft: Critical Evidence Synthesis and Reproducible Methodological Program"
+message: "If you reference this open research draft (internal AI agent drafting consensus and critical audit; not peer-reviewed), please cite it using the metadata below."
 type: dataset
 authors:
   - name: "Paolo AC"
@@ -14,6 +14,8 @@ keywords:
   - ME/CFS
   - PEM
   - DNIVB
+  - NIB-BAT
+  - brainstem
   - clinical trial design
   - dynamical systems
   - hereditary alpha-tryptasemia
