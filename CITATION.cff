@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "Consensus Scientific and Clinical Framework for the Explanation, Detection, and Treatment of Dysautonomia (DNIVB)"
+message: "If you use or build upon this framework, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "Paolo AC"
+repository-code: "https://github.com/paoloacx/dnivb-dysautonomia-consensus"
+url: "https://github.com/paoloacx/dnivb-dysautonomia-consensus"
+license: CC-BY-4.0
+date-released: "2026-12-18"
+keywords:
+  - dysautonomia
+  - POTS
+  - ME/CFS
+  - PEM
+  - DNIVB
+  - clinical trial design
+  - dynamical systems
+  - hereditary alpha-tryptasemia

@@ -39,5 +39,5 @@ This repository publishes a **falsifiable, methodologically coherent scientific 
 
 ## License
 
-* Manuscripts (`es/`, `en/`, `README.md`): Creative Commons Attribution 4.0 International (**CC BY 4.0**).
-* Verification code (`code/`): **MIT License**.
+* Manuscripts (`es/`, `en/`, `README.md`): Creative Commons Attribution 4.0 International (**CC BY 4.0**) — see [`LICENSE`](./LICENSE).
+* Verification code (`code/`): **MIT License** — see [`code/LICENSE`](./code/LICENSE).
