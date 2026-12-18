@@ -1,0 +1,29 @@
+name: Verify Reproduction Script & Lean 4 Lemmas
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-reproduction:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run numerical reproduction script
+        run: python3 code/gate1_calibration_mc.py
+
+  lean4-lemmas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Lean 4 via elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain $(cat lean/lean-toolchain)
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Machine-check Lean 4 mathematical lemmas
+        run: lean lean/DnivbLemmas.lean

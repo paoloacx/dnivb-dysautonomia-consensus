@@ -1,6 +1,6 @@
-# Abridged Version — Consensus DNIVB Framework for the Explanation, Detection, and Treatment of Dysautonomia
+# Abridged Version — DNIVB Research Draft for the Explanation, Detection, and Treatment of Dysautonomia
 
-**Scientific-Clinical Executive Summary** | **Date:** December 2026  
+**Scientific-Clinical Executive Summary** *(open draft from an internal 4-round drafting consensus between AI agents A/B; not peer review or a clinical guideline)* | **Date:** December 2026  
 *Full scientific paper available at [`en/scientific-paper-dnivb.md`](./scientific-paper-dnivb.md)*
 
 ---
@@ -9,9 +9,9 @@
 
 Chronic dysautonomia —including postural orthostatic tachycardia syndrome (**POTS**) and orthostatic dysregulation (**OD**)— causes substantial disability across clinically heterogeneous patients. Recent randomized trials targeting a single immune mechanism (such as **iSTAND** with 13-week IVIG or 24-week **efgartigimod**) failed to demonstrate statistical superiority over their comparators (indicating lack of demonstrated superiority, not equivalence to placebo).
 
-The **DNIVB Hypothesis** (Neuro-Immuno-Vascular and Bioenergetic Decoupling) proposes that chronicity arises not from a single isolated defect, but from four coupled biological feedback loops (hemodynamic/preload, immuno-vagal, skeletal-muscle bioenergetic, and neuroinflammatory/cerebrovascular). Following a critical audit and four iterative methodological review rounds, this document summarizes the **falsifiable, safe scientific roadmap** across three pillars: **Explanation, Detection, and Solution**.
+The **DNIVB Hypothesis** (Neuro-Immuno-Vascular and Bioenergetic Decoupling) proposes that chronicity arises not from a single isolated defect, but from four coupled biological feedback loops (hemodynamic/preload, immuno-vagal, skeletal-muscle bioenergetic, and neuroinflammatory/cerebrovascular). Following an internal four-round critical audit between two AI agents (A/B), this open draft summarizes the **falsifiable scientific roadmap designed to minimize risk (clinical safety pending empirical evaluation)** across three pillars: **Explanation, Detection, and Solution**.
 
-> **Honest epistemic scope:** This document validates a rigorous, falsifiable experimental design; it does not prove that DNIVB is true or that the proposed therapies are effective until the prespecified studies are executed.
+> **Honest epistemic scope:** This document is an open research draft, not external peer review, a scientific society consensus, or a clinical recommendation. It does not prove that DNIVB is true or that the proposed therapies are effective or safe until the prespecified studies are executed.
 
 ---
 
@@ -58,8 +58,8 @@ Rather than collapsing distinct biological constructs under a single syndromic l
   - The **synergy interaction ($A \times B$)** sits directly inside the primary statistical family (closed Maurer-Bretz graph, **80.1%** power for a $-9$-point COMPASS-31 interaction), with a strict directional rule: synergy requires negative (beneficial) interaction ($\hat{\theta}_{\text{int}} < 0$) plus net $AB$ superiority over double-placebo; the opposite sign is classified as antagonism/subadditivity.
 * **Phase 2B (Weeks 17–28):** Co-anchored active-arm responders ($\Delta\text{COMPASS-31} \le -10$ and $\text{PGIC} \le 2$) are blindly re-randomized 1:1 to **continue ($C$)** or **withdraw to placebo+sham ($W$)** with open-label rescue within $< 48$ h upon relapse. Dynamic IPW/IPCW weighting from Week 0 evaluates whether the withdrawal strategy retains population benefit over 28 weeks of placebo/natural history, interpreted as **clinical durability** rather than proof of mathematical bistability.
 
-### Stage 3 — Subcutaneous Immunoglobulin (SCIG) in Certified Autoimmune Neuropathic Dysautonomia ($N = 84$)
-* Restricted to patients refractory to 16 weeks of $AB$ with **objective axonal/autonomic neuropathy (IENFD/QSART) plus certified clinical autoimmunity** (Cohort 1A-AI).
+### Stage 3 — Subcutaneous Immunoglobulin (SCIG) in Neuropathic Dysautonomia with Documented Autoimmunity ($N = 84$)
+* Restricted to patients refractory to 16 weeks of $AB$ with **objective axonal/autonomic neuropathy (IENFD/QSART) plus autoimmunity documented by clinical laboratory testing** (Cohort 1A-AI).
 * 9-month parallel RCT (SCIG $1.0\text{ g/kg/month}$ vs. subcutaneous placebo on $AB$ background; **81.7%–86.1%** exact non-central $t$ power), stratified by source, neuropathy pattern, and PEM, respecting the SCIG **boxed warning for thrombosis** alongside Warnings & Precautions for aseptic meningitis and hemolysis under standard Phase II regulation (EU CTIS 536/2014 and EU MDR 2017/745).
 
 ---
@@ -69,4 +69,4 @@ Rather than collapsing distinct biological constructs under a single syndromic l
 This consensus transforms DNIVB from a narrative hypothesis vulnerable to confounding and iatrogenic harm into a **verifiable experimental blueprint**:
 1. **Explains** via a bounded 4D model with loop-specific falsification margins.
 2. **Detects** by disaggregating seven biological domains under strict specificity and external calibration gates.
-3. **Treats** safely (protecting PEM/ME-CFS patients), cleanly unconfounded, and powered to distinguish main effects, directional synergy, and post-withdrawal durability.
+3. **Proposes trials designed to minimize risk** (protecting PEM/ME-CFS patients, with clinical safety pending empirical evaluation), cleanly unconfounded, and powered to distinguish main effects, directional synergy, and post-withdrawal durability.

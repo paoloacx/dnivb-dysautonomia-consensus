@@ -1,6 +1,6 @@
-# Versión Reducida — Marco Consensuado DNIVB para la Explicación, Detección y Solución de la Disautonomía
+# Versión Reducida — Borrador de Investigación DNIVB para la Explicación, Detección y Solución de la Disautonomía
 
-**Resumen ejecutivo científico-clínico** | **Fecha:** Diciembre de 2026  
+**Resumen ejecutivo científico-clínico** *(borrador abierto fruto de un consenso interno de redacción entre agentes A/B en 4 rondas; no es revisión por pares ni guía clínica)* | **Fecha:** Diciembre de 2026  
 *Versión completa disponible en [`es/paper-cientifico-dnivb.md`](./paper-cientifico-dnivb.md)*
 
 ---
@@ -9,9 +9,9 @@
 
 La disautonomía crónica —como el síndrome de taquicardia postural ortostática (**POTS**) y la desregulación ortostática (**OD**)— afecta de forma discapacitante a pacientes con perfiles muy heterogéneos. Ensayos clínicos recientes dirigidos a un único mecanismo inmunitario (como **iSTAND** con IVIG a 13 semanas o **Efgartigimod** a 24 semanas) no lograron demostrar superioridad estadística frente a sus comparadores (lo que indica falta de superioridad demostrada, no equivalencia con placebo).
 
-La **Hipótesis DNIVB** (Desacoplamiento Neuro-Inmuno-Vascular y Bioenergético) plantea que la cronicidad no responde a un único fallo aislado, sino a cuatro bucles biológicos que se retroalimentan (hemodinámico/precarga, inmuno-vagal, bioenergético muscular y neuroinflamatorio/cerebrovascular). Tras una auditoría crítica y cuatro rondas de revisión metodológica, este documento resume el **plan científico falsable y seguro** para poner a prueba esa hipótesis en tres ejes: **Explicación, Detección y Solución**.
+La **Hipótesis DNIVB** (Desacoplamiento Neuro-Inmuno-Vascular y Bioenergético) plantea que la cronicidad no responde a un único fallo aislado, sino a cuatro bucles biológicos que se retroalimentan (hemodinámico/precarga, inmuno-vagal, bioenergético muscular y neuroinflamatorio/cerebrovascular). Tras una auditoría crítica interna entre dos agentes (A/B) a lo largo de cuatro rondas de revisión metodológica, este borrador resume el **plan científico falsable y diseñado para minimizar riesgos (seguridad pendiente de evaluación clínica)** para poner a prueba esa hipótesis en tres ejes: **Explicación, Detección y Solución**.
 
-> **Alcance honesto:** Este documento valida un diseño experimental riguroso y falsable; no da por demostrada la hipótesis DNIVB ni la eficacia clínica de las terapias hasta que se ejecuten las pruebas descritas.
+> **Alcance honesto:** Este documento es un borrador abierto de investigación, no una revisión por pares, un consenso de sociedad científica ni una recomendación clínica. No da por demostrada la hipótesis DNIVB ni la eficacia o seguridad clínica de las terapias hasta que se ejecuten las pruebas descritas.
 
 ---
 
@@ -59,7 +59,7 @@ En lugar de mezclar biomarcadores de naturaleza distinta bajo un mismo diagnóst
 * **Fase 2B (Semanas 17–28):** Los respondedores co-anclados ($\Delta\text{COMPASS-31} \le -10$ y $\text{PGIC} \le 2$) de brazos activos se re-aleatorizan a ciegas 1:1 a **continuar ($C$)** o **retirar a placebo+sham ($W$)** con rescate abierto en $< 48$ h si recaen. Mediante ponderación dinámica IPW/IPCW desde Semana 0 se evalúa si la estrategia con retirada mantiene ventaja poblacional frente a 28 semanas de placebo/historia natural, interpretándolo como **durabilidad clínica** y no como prueba matemática definitiva de biestabilidad.
 
 ### Etapa 3 — Inmunoglobulina Subcutánea (SCIG) en Fenotipo Neuropático Autoinmune ($N = 84$)
-* Dirigida exclusivamente a pacientes refractarios a 16 semanas de $AB$ con **daño axonal objetivo (IENFD/QSART) más autoinmunidad clínica certificada** (Cohorte 1A-AI).
+* Dirigida exclusivamente a pacientes refractarios a 16 semanas de $AB$ con **daño axonal objetivo (IENFD/QSART) más autoinmunidad documentada mediante pruebas de laboratorio clínico** (Cohorte 1A-AI).
 * Ensayo paralelo de 9 meses (SCIG $1,0\text{ g/kg/mes}$ vs. placebo subcutáneo sobre soporte $AB$, potencia **81,7 %–86,1 %** con $t$ no central exacta), estratificado por origen, patrón neuropático y PEM, respetando el *boxed warning* de **trombosis** y las precauciones de meningitis aséptica y hemólisis bajo regulación estándar Fase II (CTIS UE 536/2014 y MDR 2017/745).
 
 ---
@@ -69,4 +69,4 @@ En lugar de mezclar biomarcadores de naturaleza distinta bajo un mismo diagnóst
 El consenso transforma DNIVB de una hipótesis narrativa vulnerable a sesgos y riesgos iatrogénicos en una **hoja de ruta experimental verificable**:
 1. **Explica** con un modelo 4D acotado y falsable bucle a bucle.
 2. **Detecta** separando siete dominios biológicos con criterios estrictos de especificidad y calibración externa.
-3. **Trata** de forma segura (protegiendo a pacientes con PEM/ME-CFS), desconfundida y capaz de distinguir efecto principal, sinergia real y durabilidad tras retirada.
+3. **Propone ensayos diseñados para minimizar riesgos** (protegiendo a pacientes con PEM/ME-CFS, con seguridad clínica pendiente de evaluación empírica), desconfundidos y capaces de distinguir efecto principal, sinergia real y durabilidad tras retirada.

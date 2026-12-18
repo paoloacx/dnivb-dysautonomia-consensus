@@ -1,6 +1,6 @@
 cff-version: 1.2.0
-title: "Consensus Scientific and Clinical Framework for the Explanation, Detection, and Treatment of Dysautonomia (DNIVB)"
-message: "If you use or build upon this framework, please cite it using the metadata below."
+title: "DNIVB Dysautonomia Research Draft: Explanation, Detection, and Falsifiable Clinical Program"
+message: "If you reference this open research draft (internal A/B agent drafting consensus; not peer-reviewed), please cite it using the metadata below."
 type: dataset
 authors:
   - name: "Paolo AC"
@@ -17,3 +17,4 @@ keywords:
   - clinical trial design
   - dynamical systems
   - hereditary alpha-tryptasemia
+  - lean4
