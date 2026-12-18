@@ -76,17 +76,23 @@ def find_equilibria(params, grid_steps=10000):
     previous_f, _ = m3_residual(0.0, params)
     for i in range(1, grid_steps + 1):
         x = i / grid_steps
-        value, _ = m3_residual(x, params)
-        if previous_x > 0.0 and previous_f * value <= 0.0:
+        value, state_at_x = m3_residual(x, params)
+        if value == 0.0:
+            equilibria.append(state_at_x)
+        elif previous_x > 0.0 and previous_f != 0.0 and previous_f * value < 0.0:
             lower, upper = previous_x, x
+            f_low = previous_f
             for _ in range(60):
                 midpoint = 0.5 * (lower + upper)
                 middle_f, _ = m3_residual(midpoint, params)
-                if previous_f * middle_f <= 0.0:
+                if middle_f == 0.0:
+                    lower = upper = midpoint
+                    break
+                if f_low * middle_f < 0.0:
                     upper = midpoint
                 else:
                     lower = midpoint
-                    previous_f = middle_f
+                    f_low = middle_f
             _, state = m3_residual(0.5 * (lower + upper), params)
             equilibria.append(state)
         previous_x, previous_f = x, value

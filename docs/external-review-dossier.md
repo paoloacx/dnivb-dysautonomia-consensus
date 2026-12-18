@@ -1,9 +1,9 @@
-# Dossier for Independent External Review — DNIVB
+# Dossier for Independent External Review — Unified DNIVB–BAT Framework
 
-**Status:** prepared for reviewer submission; **no external review has been obtained**. Generation of the calculations and text by AI agents must be declared.
+**Status:** prepared for reviewer submission; **no external review has been obtained**. Generation and internal auditing of the calculations and text by AI agents must be declared.
 
-**Working branch:** `vibe/revision-cientifica-tecnica`
-**Base commit:** `0f727fb4ecbe765c2d2c19a64468a044e9b3c02d`
+**Pull Request branch:** `unificacion-dnivb-nib-bat`
+**Base commit (`main`):** `4d4ef4e`
 **Package date:** December 18, 2026
 
 ## 1. Documents to Review
@@ -25,7 +25,7 @@
 | Sensitivity: 23/28 admissible; 15 changes; no case makes the chronic equilibrium unstable | Local one-at-a-time analysis | Constraints, parameter coverage, and need for global analysis. |
 | Previous draft power values | Approximations reproduced under explicit formulas | MMRM, multiplicity, dropout, degrees of freedom, and clinical assumptions. |
 | Lean lemmas | Compile; sixteen audits without axioms | Custom interface without ℝ/ℚ instances, parametric scope, and H3 only. |
-| DNIVB mechanisms and biomarkers | Undemonstrated hypothesis | Direct and indirect evidence, construct validity, and overinterpretation risks. |
+| DNIVB–BAT mechanisms (including brainstem AP–NTS node) and biomarkers (D1a–D7) | Undemonstrated hypothesis | Direct and indirect evidence, technical feasibility of medullary 7T MRS, construct validity, and overinterpretation risks. |
 | Safety and efficacy | Not evaluated | They must not be inferred from simulations, power, or formalization. |
 
 ## 3. Reviewer Charges by Specialty

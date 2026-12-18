@@ -1,12 +1,12 @@
-# DNIVB Dysautonomia Research Draft / Borrador de investigación DNIVB
+# Unified DNIVB–BAT Dysautonomia Research Draft / Borrador de investigación unificado DNIVB–BAT
 
-> **Important notice / Aviso importante:** This is an **open research draft** resulting from an internal drafting consensus between AI agents A/B. It is **not** external peer review, a scientific society consensus, a clinical guideline, or clinical/biological certification. / Este es un **borrador abierto de investigación** resultado de un consenso interno entre agentes de IA A/B. **No** es revisión externa por pares, consenso de una sociedad científica, guía clínica ni certificación clínica o biológica.
+> **Important notice / Aviso importante:** This is an **open research draft** resulting from an internal drafting consensus and critical audit between AI agents (unifying the peripheral-systemic **DNIVB** hypothesis and the central-brainstem **NIB-BAT** hypothesis). It is **not** external peer review, a scientific society consensus, a clinical guideline, or clinical/biological certification. / Este es un **borrador abierto de investigación** resultado de un consenso interno y auditoría crítica entre agentes de IA (integrando la hipótesis periférico-sistémica **DNIVB** y la hipótesis troncoencefálica **NIB-BAT**). **No** es revisión externa por pares, consenso de una sociedad científica, guía clínica ni certificación clínica o biológica.
 >
 > No patient data have been collected and no treatment is recommended. / No se han reclutado participantes ni se recomienda ningún tratamiento.
 
 ## Documents / Documentos
 
-| Language / Idioma | Full draft / Borrador completo | Abridged version / Versión reducida |
+| Language / Idioma | Full unified draft / Borrador unificado completo | Abridged version / Versión reducida |
 |---|---|---|
 | Español | [`es/paper-cientifico-dnivb.md`](./es/paper-cientifico-dnivb.md) | [`es/version-reducida-dnivb.md`](./es/version-reducida-dnivb.md) |
 | English | [`en/scientific-paper-dnivb.md`](./en/scientific-paper-dnivb.md) | [`en/abridged-version-dnivb.md`](./en/abridged-version-dnivb.md) |
@@ -20,6 +20,11 @@ Methodological documents / Documentos metodológicos:
 - [Completed work and pending items / Trabajo completado y pendientes](./docs/estado-y-pendientes.md).
 
 The bibliographic review is initial and structured, **not an exhaustive systematic review**. / La revisión bibliográfica es inicial y estructurada, **no una revisión sistemática exhaustiva**.
+
+## What the DNIVB–BAT Unification Integrates / Qué integra la unificación DNIVB–BAT
+
+- **Central anatomical & immunogenetic elements (from NIB-BAT):** Dorsolateral inferior medulla gateway (**Area Postrema–NTS complex**, Blitshteyn 2025) mapped onto state $x_2(t)$ of the 4D system; X-linked immunogenetic susceptibility candidates (**XIST RNP**, Dou et al. 2024; clinical sex-gap registry data, Seeley et al. 2025); empirical contrast between unstratified (`BLOC`) and exploratory stratified (`reCOVer`, Hohberger et al. 2025) aptamer trials; exploratory non-invasive **7T brainstem MRS** domain (D7); and explicit exclusion of invasive/unvalidated elements (stellate ganglion block, fibrinaloid microclots, SGLT2 inhibitors, and 1D scalar ODE reduction).
+- **Peripheral biophysics, PEM safeguards & formal methodology (from DNIVB):** 4D fast-slow ODE (**M3**) on $[0,1]^4$, disaggregated domains D1a–D6 (IENFD vs. QSART, LC-MS/MS RAS, *TPSAB1/TPSB2* ddPCR, $\text{EtCO}_2$-adjusted TCD, resting $^{23}\text{Na}$-MRI), strict exclusion of programmed exercise and provoked tilt testing in PEM+, respiratory-unconfounded taVNS, closed $5 \times 5$ Maurer-Bretz multiplicity graph with directional synergy rule, and Phase 2B IPW/IPCW dynamic-regime equations.
 
 ## Main reproducible results / Resultados principales reproducibles
 
@@ -46,7 +51,7 @@ python3 code/m3_sensitivity.py
 bash code/verify.sh
 ```
 
-`code/verify.sh` runs **17 regression tests**, compares four numerical outputs with expected files, compiles Lean with warnings as errors, and compares sixteen axiom audits. / `code/verify.sh` ejecuta **17 pruebas de regresión**, compara cuatro salidas numéricas con archivos esperados, compila Lean con advertencias como errores y compara dieciséis auditorías de axiomas.
+`code/verify.sh` runs **18 regression tests**, compares four numerical outputs with expected files, compiles Lean with warnings as errors, and compares sixteen axiom audits. / `code/verify.sh` ejecuta **18 pruebas de regresión**, compara cuatro salidas numéricas con archivos esperados, compila Lean con advertencias como errores y compara dieciséis auditorías de axiomas.
 
 Expected outputs / Salidas esperadas:
 

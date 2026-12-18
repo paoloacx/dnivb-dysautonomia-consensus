@@ -39,7 +39,7 @@ Final eligibility must be determined by the clinical team. Starting points for r
 | Small fibers | IENFD and QSART as complementary measures | Only if clinically justified and ethically approved. |
 | RAAS and HαT | Peptides and copy number | Preanalytical and analytical validation; specialist interpretation. |
 | Anti-GPCR | Experimental bioassay | Do not use for treatment allocation until independent validation is passed. |
-| Muscle sodium and CBFv | Exploratory measurements | Document phantoms, reproducibility, EtCO₂, and metrological limitations. |
+| Muscle sodium, CBFv, and medullary 7T MRS (AP–NTS) | Exploratory measurements (D5–D7) | Document phantoms, brainstem physiological-noise correction, reproducibility, EtCO₂, and metrological limitations. |
 
 ## 6. Feasibility Outcomes
 

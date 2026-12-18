@@ -229,6 +229,23 @@ class SensitivityTests(unittest.TestCase):
             for left, right in zip(baseline, perturbed):
                 self.assertAlmostEqual(left, right, places=10)
 
+    def test_grid_aligned_root_is_not_double_counted(self):
+        # With w13=1, w14=0, w23=w32=0, b3=1, K3=0.5, residual(x1) = x1^2/(0.25+x1^2) - x1,
+        # which vanishes on (0, 1] only at x1 = 0.5 (an exact node when grid_steps=10),
+        # wait: at x1=0.5, residual = 0.5 - 0.5 = 0 (tangent root). For a transverse crossing
+        # hitting x1 = 0.5 exactly: set K3=0.3, b3=(0.09+0.25)/0.25 * 0.5 = 0.68, w13=1.0.
+        params = dict(SENSITIVITY.BASE_PARAMS)
+        params.update({
+            "w13": 1.0, "w14": 0.0, "w23": 0.0, "w32": 0.0,
+            "b2": 0.5, "b3": 0.68, "b4": 0.5,
+            "K2": 0.3, "K3": 0.3, "K4": 0.3,
+        })
+        f_at_half, _ = SENSITIVITY.m3_residual(0.5, params)
+        self.assertAlmostEqual(f_at_half, 0.0, places=15)
+        equilibria = SENSITIVITY.find_equilibria(params, grid_steps=10)
+        half_roots = [st for st in equilibria if abs(st[0] - 0.5) < 1e-9]
+        self.assertEqual(len(half_roots), 1)
+
 
 if __name__ == "__main__":
     unittest.main()

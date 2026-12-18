@@ -39,7 +39,7 @@ La elegibilidad definitiva debe establecerla el equipo clínico. Como punto de p
 | Fibras finas | IENFD y QSART como medidas complementarias | Solo si están clínicamente justificadas y éticamente aprobadas. |
 | RAAS y HαT | Péptidos y número de copias | Validación preanalítica y analítica; interpretación por especialistas. |
 | Anti-GPCR | Bioensayo experimental | No usar para asignar tratamiento hasta superar validación independiente. |
-| Sodio muscular y CBFv | Medidas exploratorias | Fantomas, reproducibilidad, EtCO₂ y limitaciones metrológicas documentados. |
+| Sodio muscular, CBFv y 7T MRS medular (AP–NTS) | Medidas exploratorias (D5–D7) | Fantomas, corrección de artefactos fisiológicos troncoencefálicos, reproducibilidad, EtCO₂ y limitaciones metrológicas documentados. |
 
 ## 6. Resultados de viabilidad
 

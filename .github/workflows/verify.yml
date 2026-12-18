@@ -2,7 +2,7 @@ name: Verify Reproduction, Regression Tests & Lean 4 Lemmas
 
 on:
   push:
-    branches: [main, "vibe/**"]
+    branches: [main, "vibe/**", "unificacion-**"]
   pull_request:
     branches: [main]
 

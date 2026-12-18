@@ -1,9 +1,9 @@
-# Dossier para revisión externa independiente — DNIVB
+# Dossier para revisión externa independiente — Marco Unificado DNIVB–BAT
 
-**Estado:** preparado para envío a revisores; **no se ha obtenido ninguna revisión externa**. Debe declararse que los cálculos y los textos fueron generados por agentes de IA.
+**Estado:** preparado para envío a revisores; **no se ha obtenido ninguna revisión externa**. Debe declararse que los cálculos y los textos fueron generados y auditados internamente por agentes de IA.
 
-**Rama de trabajo:** `vibe/revision-cientifica-tecnica`
-**Commit base:** `0f727fb4ecbe765c2d2c19a64468a044e9b3c02d`
+**Rama de Pull Request:** `unificacion-dnivb-nib-bat`
+**Commit base (`main`):** `4d4ef4e`
 **Fecha del paquete:** 18 de diciembre de 2026
 
 ## 1. Documentos que deben revisarse
@@ -25,7 +25,7 @@
 | Sensibilidad 23/28 admisibles; 15 cambios; ningún caso vuelve inestable el equilibrio crónico | Análisis local uno-a-uno | Restricciones, cobertura paramétrica y necesidad de análisis global. |
 | Potencias del borrador anterior | Aproximaciones reproducidas bajo fórmulas explícitas | MMRM, multiplicidad, abandonos, grados de libertad y supuestos clínicos. |
 | Lemas Lean | Compilan; dieciséis auditorías sin axiomas | Interfaz propia sin instancias ℝ/ℚ, alcance paramétrico y formalización limitada a H3. |
-| Mecanismos DNIVB y biomarcadores | Hipótesis no demostrada | Evidencia directa e indirecta, validez de constructo y riesgos de sobreinterpretación. |
+| Mecanismos DNIVB–BAT (incluido nodo troncoencefálico AP–NTS) y biomarcadores (D1a–D7) | Hipótesis no demostrada | Evidencia directa e indirecta, viabilidad técnica de 7T MRS medular, validez de constructo y riesgos de sobreinterpretación. |
 | Seguridad y eficacia | No evaluadas | No debe inferirse de simulaciones, potencia o formalización. |
 
 ## 3. Encargos por especialidad

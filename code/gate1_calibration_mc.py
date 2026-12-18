@@ -285,17 +285,23 @@ def reproduce_m3_equilibria_and_jacobian():
     prev_f, _ = residual(0.0)
     for i in range(1, 10001):
         x = i / 10000.0
-        f, _ = residual(x)
-        if prev_x > 0 and prev_f * f <= 0:
+        f, st_at_x = residual(x)
+        if f == 0.0:
+            equilibria.append(st_at_x)
+        elif prev_x > 0 and prev_f != 0.0 and prev_f * f < 0:
             lo, hi = prev_x, x
+            f_lo = prev_f
             for _ in range(60):
                 mid = 0.5 * (lo + hi)
                 fm, _ = residual(mid)
-                if prev_f * fm <= 0:
+                if fm == 0.0:
+                    lo = hi = mid
+                    break
+                if f_lo * fm < 0:
                     hi = mid
                 else:
                     lo = mid
-                    prev_f = fm
+                    f_lo = fm
             _, st = residual(0.5 * (lo + hi))
             equilibria.append(st)
         prev_x, prev_f = x, f

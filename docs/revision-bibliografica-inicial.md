@@ -50,6 +50,20 @@ Textos o resúmenes primarios abiertos: Stavrakis et al. (PMC10932945), Aboseif 
 5. Añadir como fuentes directas a Petter et al. (sodio muscular) y Gibbons et al. (fibras finas), con sus tamaños muestrales y limitaciones.
 6. Chung/Raj (JAMA 2026) y Shinno et al. (2026) tienen registros localizados; Shinno corresponde a 7.213 personas de 6–18 años diagnosticadas entre 2016 y 2023 según el resumen identificado. El texto completo de ambos queda pendiente por bloqueo de acceso.
 
+## 4b. Auditoría adicional para la unificación con el manuscrito NIB-BAT
+
+Al integrar el manuscrito *Modelo NIB-BAT* se auditaron sus afirmaciones y referencias específicas:
+
+| Afirmación en NIB-BAT | Fuente comprobada | Alcance real y decisión en la unificación |
+|---|---|---|
+| Localización central en médula dorsolateral inferior (Área Postrema–NTS) | Blitshteyn S., *Biomedicines* 2025;13(1):166, DOI `10.3390/biomedicines13010166`, PMID `39857750`, `PMC11763110` | Artículo de hipótesis/comentario publicado. Se incorpora como hipótesis anatómica candidata mapeada a $x_2(t)$ y evaluable mediante 7T MRS exploratoria (D7), no como hecho demostrado. |
+| Asimetría sexual en carga sintomática y retraso diagnóstico en POTS | Seeley MC et al., *Eur J Cardiovasc Nurs* 2025;24(5):762–771, DOI `10.1093/eurjcn/zvaf048`, PMID `40138180` | Registro Australiano de POTS (COMPASS-31 $50,5 \pm 13,7$ en mujeres frente a $42,4 \pm 16,4$ en varones). Respalda la asimetría clínica observacional, no un mecanismo molecular concreto. |
+| Complejos ribonucleoproteicos *XIST* e inmunogenética ligada al cromosoma X | Dou DR et al., *Cell* 2024;187(3):733–749.e16, DOI `10.1016/j.cell.2023.12.037`, PMID `38306984` | Estudio mecanístico en modelos murinos y autoinmunidad sistémica. Se incluye únicamente como hipótesis candidata de susceptibilidad en POTS. |
+| Consenso internacional 2026 (>92,5 % acuerdo) y disautonomía no-POTS | Sivakoti K et al., *Am J Med* 2026, DOI `10.1016/j.amjmed.2026.08.012`, PMID `42665152` | Registro indexado identificado (40 expertos, método Delphi); texto completo pendiente de auditoría. |
+| Contraste rovunaptabin (BC 007): fracaso de BLOC vs. señales en reCOVer | Hohberger B et al., *eClinicalMedicine* 2025, DOI `10.1016/j.eclinm.2025.103358` frente a `NCT05911009` (nov 2024) | `reCOVer` es un Fase IIa exploratorio cruzado ($n = 30$) en síndrome post-COVID seleccionado por GPCR-fAAbs sobre escalas secundarias de fatiga, mientras BLOC fracasó en eficacia primaria. No valida eficacia confirmatoria en POTS. |
+| Bloqueo bilateral del ganglio estrellado (SGB) en *Postgraduate Medical Journal* (nov 2026) | No se localizó ningún ECA de SGB en *PMJ* nov 2026 (existen revisiones generales de Long COVID y series/registros observacionales como *RESET-POTS*) | **Excluido del protocolo propuesto** por procedimiento invasivo sin ECA sham-controlado en POTS y atribución bibliográfica inexacta. |
+| Microcoágulos fibrinoamiloides, inhibidores SGLT2 y postbióticos | Sin ensayos controlados ni estandarización diagnóstica en POTS | **Excluidos del núcleo del programa unificado** para evitar especulación terapéutica no validada. |
+
 ## 5. Conclusiones para la reescritura
 
 - La evidencia permite formular mecanismos candidatos y estudios exploratorios; **no demuestra la red causal DNIVB de cuatro bucles**.
