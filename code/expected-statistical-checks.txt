@@ -1,0 +1,9 @@
+Wilson_48_50: [0.865399, 0.988961] Wilson_47_50_lower: 0.837829
+NormalPower_H1_H2_delta6: 0.947117 NormalPower_H1_H2_delta6_5: 0.975029
+NormalPower_H3_delta9: 0.800949 NormalPower_H3_delta10: 0.882574
+NormalPower_H4_delta9: 0.969034
+NormalPower_withdrawal_40: 0.913957 NormalPower_withdrawal_20: 0.636790
+NoncentralT_df63_delta8_0: 0.817408 critical: 1.99834054
+NoncentralT_df63_delta8_5: 0.860946 critical: 1.99834054
+NoncentralT_df68_delta8_0: 0.818280 critical: 1.99546893
+NoncentralT_df68_delta8_5: 0.861722 critical: 1.99546893

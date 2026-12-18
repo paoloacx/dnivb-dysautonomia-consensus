@@ -1,0 +1,32 @@
+M3_OAT_Sensitivity scope=illustrative_autonomous c10=0 c40=0 grid=10000 factors=0.8,1.2
+note=counts_are_grid_sign_changes_not_global_uniqueness
+base status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00549 chronic_positive=0
+w13_x0.8 status=OK n_equilibria=3 chronic_x1=0.6478 chronic_max_real=-0.00545 chronic_positive=0
+w13_x1.2 status=OK n_equilibria=3 chronic_x1=0.8359 chronic_max_real=-0.00551 chronic_positive=0
+w14_x0.8 status=OK n_equilibria=3 chronic_x1=0.6698 chronic_max_real=-0.00548 chronic_positive=0
+w14_x1.2 status=OK n_equilibria=3 chronic_x1=0.8118 chronic_max_real=-0.00550 chronic_positive=0
+b2_x0.8 status=OK n_equilibria=3 chronic_x1=0.7023 chronic_max_real=-0.00545 chronic_positive=0
+b2_x1.2 status=CapacityViolation violations=b2+w23>1
+w23_x0.8 status=OK n_equilibria=3 chronic_x1=0.7260 chronic_max_real=-0.00548 chronic_positive=0
+w23_x1.2 status=CapacityViolation violations=b2+w23>1
+b3_x0.8 status=OK n_equilibria=3 chronic_x1=0.6759 chronic_max_real=-0.00546 chronic_positive=0
+b3_x1.2 status=CapacityViolation violations=b3+w32>1
+w32_x0.8 status=OK n_equilibria=3 chronic_x1=0.6986 chronic_max_real=-0.00547 chronic_positive=0
+w32_x1.2 status=CapacityViolation violations=b3+w32>1
+b4_x0.8 status=OK n_equilibria=3 chronic_x1=0.6698 chronic_max_real=-0.00548 chronic_positive=0
+b4_x1.2 status=CapacityViolation violations=c40+b4>1
+K2_x0.8 status=OK n_equilibria=3 chronic_x1=0.7472 chronic_max_real=-0.00551 chronic_positive=0
+K2_x1.2 status=OK n_equilibria=3 chronic_x1=0.7352 chronic_max_real=-0.00546 chronic_positive=0
+K3_x0.8 status=OK n_equilibria=3 chronic_x1=0.7513 chronic_max_real=-0.00550 chronic_positive=0
+K3_x1.2 status=OK n_equilibria=3 chronic_x1=0.7301 chronic_max_real=-0.00548 chronic_positive=0
+K4_x0.8 status=OK n_equilibria=3 chronic_x1=0.7499 chronic_max_real=-0.00551 chronic_positive=0
+K4_x1.2 status=OK n_equilibria=3 chronic_x1=0.7322 chronic_max_real=-0.00546 chronic_positive=0
+tau1_x0.8 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00549 chronic_positive=0
+tau1_x1.2 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00549 chronic_positive=0
+tau2_x0.8 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00549 chronic_positive=0
+tau2_x1.2 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00549 chronic_positive=0
+tau3_x0.8 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00549 chronic_positive=0
+tau3_x1.2 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00549 chronic_positive=0
+tau4_x0.8 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00686 chronic_positive=0
+tau4_x1.2 status=OK n_equilibria=3 chronic_x1=0.7417 chronic_max_real=-0.00458 chronic_positive=0
+summary perturbed_cases=28 ok=23 capacity_violations=5 numerical_failures=0 changed_equilibrium_cases=15 chronic_unstable_cases=0

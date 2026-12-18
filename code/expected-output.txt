@@ -1,0 +1,6 @@
+mean_SE_slope: 0.1631 TOST_slope_[0.5,1.5]: 0.841 mean_SE_CITL: 0.1696 TOST_CITL_[-0.5,0.5]: 0.81
+TOST_joint_[slope,CITL]: 0.6835 MCSE_joint: 0.0104 mean_slope: 1.0325 mean_CITL: -0.0044
+M3 Autonomous Equilibria in [0, 1]^4 (4x4 Jacobian eigenvalues):
+  (0.0000, 0.0000, 0.0000, 0.0000) -> Locally asymptotically stable | eigs: [-0.00556, -0.02857, -0.07857, -0.50000]
+  (0.0610, 0.0661, 0.0657, 0.0704) -> Unstable saddle (1 pos, 3 neg) | eigs: [+0.01289, -0.01631, -0.08978, -0.51949]
+  (0.7417, 0.8512, 0.8460, 0.7968) -> Locally asymptotically stable | eigs: [-0.00549, -0.02550, -0.07976, -0.50194]

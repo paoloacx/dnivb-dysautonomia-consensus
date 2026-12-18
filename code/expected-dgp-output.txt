@@ -1,0 +1,1 @@
+DGP_Simpson_intervals: 100000 tail_sd: 12 prevalence: 0.407547 AUC: 0.807137

@@ -13,63 +13,162 @@ Standard Python 3 library only (no external dependencies).
 """
 import math
 import random
+import sys
 
 
-def fit_calibration(x, y):
-    """Exact IRLS logistic MLE for calibration slope (b) and CITL (ac)."""
+def _expit(eta):
+    """Numerically stable logistic function, without clipping the predictor."""
+    if eta >= 0.0:
+        return 1.0 / (1.0 + math.exp(-eta))
+    exp_eta = math.exp(eta)
+    return exp_eta / (1.0 + exp_eta)
+
+
+def _validate_calibration_data(x, y):
+    if len(x) != len(y) or len(x) < 3:
+        raise ValueError("Calibration requires at least three paired observations")
+    if any(not math.isfinite(xi) for xi in x):
+        raise ValueError("Calibration predictors must be finite")
+    if any(yi not in (0, 1) for yi in y):
+        raise ValueError("Calibration outcomes must be binary (0 or 1)")
+
+
+def _calibration_score_hessian(x, y, a, b):
+    g0 = g1 = h00 = h01 = h11 = 0.0
+    for xi, yi in zip(x, y):
+        p = _expit(a + b * xi)
+        w, r = p * (1.0 - p), yi - p
+        g0 += r
+        g1 += r * xi
+        h00 += w
+        h01 += w * xi
+        h11 += w * xi * xi
+    return g0, g1, h00, h01, h11
+
+
+def _checked_determinant(h00, h01, h11):
+    det = h00 * h11 - h01 * h01
+    scale = h00 * h11
+    if (
+        h00 <= 0.0
+        or h11 <= 0.0
+        or not math.isfinite(det)
+        or det <= 1e-12 * scale
+    ):
+        raise ValueError("Singular or numerically unstable calibration Hessian")
+    return det
+
+
+def _citl_score_information(x, y, ac):
+    g = h = 0.0
+    for xi, yi in zip(x, y):
+        p = _expit(ac + xi)
+        g += yi - p
+        h += p * (1.0 - p)
+    return g, h
+
+
+def fit_calibration(x, y, max_iter=100, tol=1e-10):
+    """Fit logistic calibration slope (b) and CITL (ac) by Newton/IRLS.
+
+    Wald standard errors are recomputed at the final estimates. Invalid or
+    singular inputs (including some separated data) raise ValueError;
+    non-convergence raises RuntimeError instead of returning a fit.
+    """
+    _validate_calibration_data(x, y)
+    score_scale = max(1.0, sum(1.0 + abs(xi) for xi in x))
+
     a, b = 0.0, 1.0
-    for _ in range(25):
-        g0 = g1 = h00 = h01 = h11 = 0.0
-        for xi, yi in zip(x, y):
-            p = 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, a + b * xi))))
-            w, r = p * (1.0 - p), yi - p
-            g0 += r
-            g1 += r * xi
-            h00 += w
-            h01 += w * xi
-            h11 += w * xi * xi
-        det = h00 * h11 - h01 * h01
+    converged = False
+    for _ in range(max_iter):
+        g0, g1, h00, h01, h11 = _calibration_score_hessian(x, y, a, b)
+        det = _checked_determinant(h00, h01, h11)
         da = (h11 * g0 - h01 * g1) / det
         db = (-h01 * g0 + h00 * g1) / det
+        if not math.isfinite(da) or not math.isfinite(db):
+            raise RuntimeError("Non-finite calibration update; possible separation")
         a += da
         b += db
-        if abs(da) + abs(db) < 1e-9:
+        if abs(da) + abs(db) < tol:
+            converged = True
             break
-    se_b = math.sqrt(h00 / (h00 * h11 - h01 * h01))
+    if not converged:
+        raise RuntimeError("Calibration IRLS did not converge; possible separation")
+
+    g0, g1, h00, h01, h11 = _calibration_score_hessian(x, y, a, b)
+    det = _checked_determinant(h00, h01, h11)
+    if max(abs(g0), abs(g1)) > 1e-6 * score_scale:
+        raise RuntimeError("Calibration score is not sufficiently close to zero")
+    se_b = math.sqrt(h00 / det)
 
     ac = 0.0
-    for _ in range(25):
-        g = h = 0.0
-        for xi, yi in zip(x, y):
-            p = 1.0 / (1.0 + math.exp(-max(-20.0, min(20.0, ac + xi))))
-            g += yi - p
-            h += p * (1.0 - p)
+    converged = False
+    for _ in range(max_iter):
+        g, h = _citl_score_information(x, y, ac)
+        if h <= 1e-15 or not math.isfinite(h):
+            raise ValueError("Singular or numerically unstable CITL information")
         step = g / h
+        if not math.isfinite(step):
+            raise RuntimeError("Non-finite CITL update; possible separation")
         ac += step
-        if abs(step) < 1e-9:
+        if abs(step) < tol:
+            converged = True
             break
+    if not converged:
+        raise RuntimeError("CITL IRLS did not converge; possible separation")
+
+    g, h = _citl_score_information(x, y, ac)
+    if h <= 1e-15 or not math.isfinite(h):
+        raise ValueError("Singular or numerically unstable CITL information")
+    if abs(g) > 1e-6 * score_scale:
+        raise RuntimeError("CITL score is not sufficiently close to zero")
     return b, se_b, ac, 1.0 / math.sqrt(h)
 
 
 def reproduce_gate1_mc(seed=20261218, R=2000, N_ext=200):
-    random.seed(seed)
+    if R <= 0 or N_ext < 3:
+        raise ValueError("R must be positive and N_ext must be at least three")
+    rng = random.Random(seed)
     z90 = 1.6448536
     res = []
-    for _ in range(R):
-        xs = [random.gauss(-0.52, 1.45) for _ in range(N_ext)]
-        ys = [1 if random.random() < 1.0 / (1.0 + math.exp(-x)) else 0 for x in xs]
-        res.append(fit_calibration(xs, ys))
+    for replication in range(R):
+        xs = [rng.gauss(-0.52, 1.45) for _ in range(N_ext)]
+        ys = [1 if rng.random() < _expit(x) else 0 for x in xs]
+        try:
+            res.append(fit_calibration(xs, ys))
+        except (ValueError, RuntimeError) as exc:
+            raise RuntimeError(f"Calibration fit failed in replication {replication}") from exc
+
+    slope_flags = [
+        b - z90 * sb >= 0.5 and b + z90 * sb <= 1.5
+        for b, sb, _, _ in res
+    ]
+    citl_flags = [
+        c - z90 * sc >= -0.5 and c + z90 * sc <= 0.5
+        for _, _, c, sc in res
+    ]
+    joint_flags = [s and c for s, c in zip(slope_flags, citl_flags)]
 
     mean_se_slope = round(sum(r[1] for r in res) / R, 4)
-    tost_slope = round(sum(1 for b, sb, _, _ in res if b - z90 * sb >= 0.5 and b + z90 * sb <= 1.5) / R, 3)
+    tost_slope = round(sum(slope_flags) / R, 3)
     mean_se_citl = round(sum(r[3] for r in res) / R, 4)
-    tost_citl = round(sum(1 for _, _, c, sc in res if c - z90 * sc >= -0.5 and c + z90 * sc <= 0.5) / R, 3)
+    tost_citl = round(sum(citl_flags) / R, 3)
+    joint_probability = sum(joint_flags) / R
+    joint_mcse = math.sqrt(joint_probability * (1.0 - joint_probability) / R)
+    mean_slope = round(sum(r[0] for r in res) / R, 4)
+    mean_citl = round(sum(r[2] for r in res) / R, 4)
 
     print(
         f"mean_SE_slope: {mean_se_slope} "
         f"TOST_slope_[0.5,1.5]: {tost_slope} "
         f"mean_SE_CITL: {mean_se_citl} "
         f"TOST_CITL_[-0.5,0.5]: {tost_citl}"
+    )
+    print(
+        f"TOST_joint_[slope,CITL]: {joint_probability:.4f} "
+        f"MCSE_joint: {joint_mcse:.4f} "
+        f"mean_slope: {mean_slope} "
+        f"mean_CITL: {mean_citl}"
     )
 
 
@@ -98,26 +197,56 @@ def charpoly_4x4(A):
     return coeffs  # [1, c3, c2, c1, c0]
 
 
-def poly_roots_durand_kerner(coeffs, max_iter=500, tol=1e-14):
-    """Find all complex roots of a monic polynomial via Durand-Kerner iteration."""
+def _poly_eval_and_scale(coeffs, z):
+    """Evaluate a polynomial and the scale used for its rounding-error bound."""
     deg = len(coeffs) - 1
+    value = coeffs[0]
+    for c in coeffs[1:]:
+        value = value * z + c
+    scale = sum(
+        abs(c) * abs(z) ** (deg - i) for i, c in enumerate(coeffs)
+    )
+    return value, scale
+
+
+def poly_roots_durand_kerner(coeffs, max_iter=500, tol=1e-14):
+    """Find roots with step, machine-precision, and residual convergence checks."""
+    deg = len(coeffs) - 1
+    if deg < 1 or coeffs[0] != 1.0:
+        raise ValueError("Expected a non-constant monic polynomial")
     roots = [complex(0.4, 0.9) ** k for k in range(deg)]
+    converged = False
+    eps = sys.float_info.epsilon
     for _ in range(max_iter):
         max_delta = 0.0
         for i in range(deg):
             z = roots[i]
-            val = coeffs[0]
-            for c in coeffs[1:]:
-                val = val * z + c
+            val, _ = _poly_eval_and_scale(coeffs, z)
             denom = complex(1.0, 0.0)
             for j in range(deg):
                 if i != j:
                     denom *= (z - roots[j])
+            if denom == 0.0:
+                raise RuntimeError("Durand-Kerner encountered coincident iterates")
             delta = val / denom
+            if not math.isfinite(delta.real) or not math.isfinite(delta.imag):
+                raise RuntimeError("Durand-Kerner produced a non-finite update")
             roots[i] = z - delta
             max_delta = max(max_delta, abs(delta))
-        if max_delta < tol:
+
+        root_scale = max(1.0, max(abs(z) for z in roots))
+        delta_tol = max(tol, 64.0 * eps * root_scale)
+        residual_ok = True
+        for z in roots:
+            val, scale = _poly_eval_and_scale(coeffs, z)
+            if abs(val) > 64.0 * eps * max(1.0, scale):
+                residual_ok = False
+                break
+        if max_delta <= delta_tol and residual_ok:
+            converged = True
             break
+    if not converged:
+        raise RuntimeError("Durand-Kerner root finding did not converge")
     return sorted(roots, key=lambda r: r.real, reverse=True)
 
 

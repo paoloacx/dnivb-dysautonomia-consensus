@@ -1,0 +1,11 @@
+'Dnivb.hill2_lt_one' does not depend on any axioms
+'Dnivb.m3_f1_lower_nonneg' does not depend on any axioms
+'Dnivb.m3_f1_upper_nonpos' does not depend on any axioms
+'Dnivb.m3_f2_upper_neg' does not depend on any axioms
+'Dnivb.m3_f3_upper_neg' does not depend on any axioms
+'Dnivb.m3_f4_upper_neg' does not depend on any axioms
+'Dnivb.factorial_null_monotherapies' does not depend on any axioms
+'Dnivb.factorial_interaction_decomposition' does not depend on any axioms
+'Dnivb.factorial_synergy_superadditivity' does not depend on any axioms
+'Dnivb.maurer_bretz_reject3_preserves_sum' does not depend on any axioms
+'Dnivb.maurer_bretz_stage2_H3_update_exact' does not depend on any axioms
